@@ -1,0 +1,213 @@
+/*
+Theme Name: GlassPress 毛玻璃
+Theme URI: https://example.com/glasspress
+Author: gai
+Author URI: https://example.com
+Description: 苹果风格毛玻璃（Glassmorphism）WordPress 主题。纯 CSS 渐变光晕背景 + backdrop-filter 磨砂玻璃卡片，零图片依赖，自动适配深色模式与移动端。
+Version: 1.0.0
+Requires at least: 5.8
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: glasspress
+*/
+
+/* ============ 基础 ============ */
+:root{
+  --glass-bg: rgba(255,255,255,.55);
+  --glass-bg-strong: rgba(255,255,255,.72);
+  --glass-border: rgba(255,255,255,.65);
+  --glass-shadow: 0 8px 32px rgba(31,38,135,.12);
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --accent: #0071e3;
+  --radius: 22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  line-height:1.65;
+  min-height:100vh;
+  background:#e8ecf4;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* ============ 背景光晕（纯 CSS，无图片） ============ */
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(160deg,#dfe9f5 0%,#eef1f8 45%,#e6e0f2 100%);}
+.bg-blobs::before,.bg-blobs::after,
+.bg-blobs .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
+.bg-blobs::before{content:"";width:55vw;height:55vw;left:-12vw;top:-15vw;
+  background:radial-gradient(circle at 30% 30%,#7db4ff,#a8c8ff 60%,transparent 72%);}
+.bg-blobs::after{content:"";width:48vw;height:48vw;right:-10vw;top:22vh;
+  background:radial-gradient(circle at 60% 40%,#ffb3d9,#ffc9a3 65%,transparent 75%);}
+.bg-blobs .blob{width:42vw;height:42vw;left:22vw;bottom:-18vw;
+  background:radial-gradient(circle at 50% 50%,#b49af5,#8fd8c7 65%,transparent 75%);}
+
+/* ============ 玻璃质感 ============ */
+.glass{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  box-shadow:var(--glass-shadow);
+}
+
+/* ============ 布局 ============ */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+/* ============ 顶栏 ============ */
+.site-header{position:sticky;top:14px;z-index:50;margin:14px auto 0;max-width:1120px;
+  padding:0 20px}
+.site-header .bar{display:flex;align-items:center;gap:18px;
+  padding:12px 22px;border-radius:999px}
+.site-title{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.02em;white-space:nowrap}
+.site-title:hover{text-decoration:none}
+.site-title .custom-logo{max-height:34px;width:auto;vertical-align:middle}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{display:block;padding:7px 14px;border-radius:999px;color:var(--text);
+  font-size:15px;font-weight:500;transition:background .2s}
+.main-nav a:hover{background:rgba(255,255,255,.65);text-decoration:none}
+.main-nav .current-menu-item>a{background:var(--text);color:#fff}
+@media (max-width:640px){.site-header .bar{border-radius:26px;flex-wrap:wrap}
+  .main-nav{margin-left:0;width:100%}}
+
+/* ============ Hero ============ */
+.hero{margin:34px 0 26px;padding:44px 40px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.hero p{margin:0 auto;max-width:560px;color:var(--text-2);font-size:17px}
+@media (max-width:640px){.hero{padding:30px 22px}}
+
+/* ============ 文章卡片 ============ */
+.post-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:640px){.post-grid{grid-template-columns:1fr}}
+.post-card{padding:26px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 16px 44px rgba(31,38,135,.18)}
+.post-card .thumb{border-radius:14px;overflow:hidden;margin:-6px -6px 16px}
+.post-card .thumb img{display:block;width:100%;height:180px;object-fit:cover}
+.post-card h2{margin:0 0 8px;font-size:21px;line-height:1.35;letter-spacing:-.01em}
+.post-card h2 a{color:var(--text)}
+.post-card h2 a:hover{color:var(--accent);text-decoration:none}
+.post-meta{font-size:13px;color:var(--text-2);margin-bottom:10px}
+.post-card .excerpt{color:var(--text-2);font-size:15px;margin:0 0 16px;flex:1}
+.read-more{font-size:14px;font-weight:600}
+.cat-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;
+  background:rgba(0,113,227,.12);color:var(--accent);margin-bottom:12px}
+.cat-tag:hover{text-decoration:none;background:rgba(0,113,227,.2)}
+
+/* ============ 分页 ============ */
+.pagination{margin:30px 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pagination .page-numbers{padding:8px 16px;border-radius:999px;color:var(--text);font-weight:600;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.pagination .page-numbers.current{background:var(--text);color:#fff}
+.pagination a.page-numbers:hover{text-decoration:none;background:var(--glass-bg-strong)}
+
+/* ============ 侧边栏 ============ */
+.sidebar .widget{padding:22px;margin-bottom:22px}
+.sidebar .widget h3{margin:0 0 12px;font-size:16px;font-weight:700}
+.sidebar .widget ul{list-style:none;margin:0;padding:0}
+.sidebar .widget li{padding:6px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.sidebar .widget li:last-child{border-bottom:none}
+.sidebar .widget a{color:var(--text)}
+.sidebar .widget a:hover{color:var(--accent)}
+.search-form{display:flex;gap:8px}
+.search-form input[type="search"]{flex:1;min-width:0;padding:9px 14px;border-radius:999px;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,.6);
+  font:inherit;font-size:14px;outline:none}
+.search-form button{padding:9px 18px;border:none;border-radius:999px;cursor:pointer;
+  background:var(--text);color:#fff;font-weight:600;font-size:14px}
+
+/* ============ 正文页 ============ */
+.article{padding:40px 44px;margin-top:26px}
+.article h1{margin:0 0 12px;font-size:clamp(26px,4vw,38px);line-height:1.25;letter-spacing:-.02em}
+.article .post-meta{margin-bottom:24px}
+.entry-content{font-size:17px}
+.entry-content h2{font-size:25px;margin:1.6em 0 .6em;letter-spacing:-.01em}
+.entry-content h3{font-size:20px;margin:1.4em 0 .5em}
+.entry-content p{margin:0 0 1.1em}
+.entry-content blockquote{margin:1.4em 0;padding:16px 22px;border-left:4px solid var(--accent);
+  background:rgba(255,255,255,.45);border-radius:0 14px 14px 0;color:var(--text-2)}
+.entry-content pre{background:rgba(20,22,30,.92);color:#e8eaf2;padding:18px 20px;
+  border-radius:14px;overflow:auto;font-size:14px;line-height:1.6}
+.entry-content code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em}
+.entry-content :not(pre)>code{background:rgba(0,0,0,.06);padding:2px 6px;border-radius:6px}
+.entry-content table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px}
+.entry-content th,.entry-content td{border:1px solid rgba(0,0,0,.1);padding:9px 12px;text-align:left}
+.entry-content th{background:rgba(255,255,255,.5)}
+.wp-block-image img,.entry-content img{border-radius:14px}
+@media (max-width:640px){.article{padding:26px 20px}}
+.post-nav{display:flex;justify-content:space-between;gap:14px;margin:22px 0;flex-wrap:wrap}
+.post-nav a{padding:12px 20px;font-weight:600;color:var(--text);font-size:14px}
+.post-nav a:hover{text-decoration:none;background:var(--glass-bg-strong)}
+
+/* ============ 评论 ============ */
+.comments{padding:32px 40px;margin:22px 0}
+.comments h3{margin-top:0}
+.comment-list{list-style:none;margin:0;padding:0}
+.comment-list li{padding:16px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.comment-list .children{list-style:none;margin-left:28px;padding:0}
+.comment-author{font-weight:700}
+.comment-meta{font-size:12px;color:var(--text-2)}
+.comment-form label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.comment-form input[type="text"],.comment-form input[type="email"],
+.comment-form input[type="url"],.comment-form textarea{
+  width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--glass-border);
+  background:rgba(255,255,255,.6);font:inherit;font-size:15px;outline:none}
+.comment-form .submit{margin-top:14px;padding:11px 26px;border:none;border-radius:999px;
+  background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+@media (max-width:640px){.comments{padding:24px 20px}}
+
+/* ============ 页脚 ============ */
+.site-footer{margin:40px 0 26px;padding:26px 34px;text-align:center;color:var(--text-2);font-size:14px}
+.site-footer a{color:var(--text-2)}
+
+/* ============ 404 / 空状态 ============ */
+.empty-card{padding:56px 40px;text-align:center;margin-top:26px}
+.empty-card h1{margin:0 0 10px;font-size:32px}
+.empty-card p{color:var(--text-2)}
+
+/* ============ 深色模式 ============ */
+@media (prefers-color-scheme:dark){
+  :root{
+    --glass-bg: rgba(38,40,48,.55);
+    --glass-bg-strong: rgba(48,50,60,.72);
+    --glass-border: rgba(255,255,255,.16);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,.35);
+    --text:#f5f5f7; --text-2:#a1a1a6; --accent:#2997ff;
+  }
+  body{background:#0b0d14}
+  .bg-blobs{background:linear-gradient(160deg,#131826 0%,#0d0f16 50%,#191325 100%)}
+  .bg-blobs::before{opacity:.5}.bg-blobs::after{opacity:.45}.bg-blobs .blob{opacity:.45}
+  .main-nav a:hover{background:rgba(255,255,255,.12)}
+  .main-nav .current-menu-item>a{background:#f5f5f7;color:#000}
+  .sidebar .widget li{border-bottom-color:rgba(255,255,255,.08)}
+  .search-form input[type="search"]{background:rgba(255,255,255,.08);color:var(--text)}
+  .entry-content blockquote{background:rgba(255,255,255,.06)}
+  .entry-content :not(pre)>code{background:rgba(255,255,255,.12)}
+  .entry-content th,.entry-content td{border-color:rgba(255,255,255,.14)}
+  .entry-content th{background:rgba(255,255,255,.08)}
+  .comment-form input[type="text"],.comment-form input[type="email"],
+  .comment-form input[type="url"],.comment-form textarea{background:rgba(255,255,255,.08);color:var(--text)}
+  .pagination .page-numbers.current{background:#f5f5f7;color:#000}
+  .search-form button{background:#f5f5f7;color:#000}
+}
+
+/* WordPress 必备对齐类 */
+.aligncenter{display:block;margin-left:auto;margin-right:auto}
+.alignleft{float:left;margin:6px 18px 10px 0}
+.alignright{float:right;margin:6px 0 10px 18px}
+.wp-caption{max-width:100%}
+.wp-caption-text{font-size:13px;color:var(--text-2);text-align:center}
+.screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
